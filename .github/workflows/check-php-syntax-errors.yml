@@ -6,14 +6,24 @@ on:
   pull_request:
     branches: [ master ]
 
+concurrency:
+  group: php-syntax-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
     - name: Checkout code
-      uses: actions/checkout@master
-    - name: Checking PHP syntax error
-      uses: overtrue/phplint@master
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        path: .
-        options: --exclude=*.log
+        persist-credentials: false
+    - name: Checking PHP syntax error
+      run: |
+        set -euo pipefail
+        find . -path ./.git -prune -o -name '*.php' -print0 \
+          | xargs -0 -n1 -P4 php -l

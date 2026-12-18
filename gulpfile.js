@@ -1,5 +1,5 @@
 var gulp    = require( 'gulp' );
-var sass    = require( 'gulp-sass' )( require( 'node-sass' ) );
+var sass    = require( 'gulp-sass' )( require( 'sass' ) );
 var jshint  = require( 'gulp-jshint' );
 var concat  = require( 'gulp-concat' );
 var uglify  = require( 'gulp-uglify' );
@@ -9,23 +9,23 @@ var gettext = require( 'gulp-gettext' );
 
 gulp.task(
 	'default',
-	function() {
+	function(done) {
 		console.log( 'Use the following commands' );
 		console.log( '--------------------------' );
 		console.log( 'gulp compile-css    to compile the custom.scss to custom.css' );
 		console.log( 'gulp compile-js     to compile the custom.js to custom.min.js' );
 		console.log( 'gulp watch          to continue watching the files for changes.' );
 		console.log( 'gulp wordpress-lang to compile the thesafaripartners-child.pot, en_EN.po and en_EN.mo' );
+		done();
 	}
 );
 
 gulp.task(
 	'sass',
-	function(done) {
+	function() {
 		return gulp.src( 'assets/css/custom.scss' )
 		.pipe( sass() )
-		.pipe( gulp.dest( 'assets/css' ) ),
-		done();
+		.pipe( gulp.dest( 'assets/css' ) );
 	}
 );
 
@@ -41,14 +41,13 @@ gulp.task(
 
 gulp.task(
 	'js',
-	function(done) {
+	function() {
 		return gulp.src( 'assets/js/custom.js' )
 		.pipe( jshint() )
 		.pipe( jshint.reporter( 'fail' ) )
 		.pipe( concat( 'custom.min.js' ) )
 		.pipe( uglify() )
-		.pipe( gulp.dest( 'assets/js' ) ),
-		done();
+		.pipe( gulp.dest( 'assets/js' ) );
 	}
 );
 
