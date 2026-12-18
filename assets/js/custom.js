@@ -244,7 +244,7 @@
             var destRegex = /\/(?:destination)\/([^\/?#]+)/i;
             var destMatch = url.match(destRegex);
             if (destMatch && destMatch[1]) {
-                var selectedValue = decodeURIComponent(destMatch[1]).toLowerCase();
+                var selectedDestination = decodeURIComponent(destMatch[1]).toLowerCase();
                 $('.facetwp-checkbox').each(function() {
                     var checkbox = $(this);
                     var value = checkbox.html().toLowerCase();
@@ -254,7 +254,7 @@
                     value = value.replace(/\s*\(\d+\)\s*/g, ' ');
                     value = value.trim();
                     value = value.replace(/\s+/g, '-');
-                    if (value === selectedValue) {
+                    if (value === selectedDestination) {
                         checkbox.addClass('checked');
                         var parentLi = checkbox.closest('li');
     
